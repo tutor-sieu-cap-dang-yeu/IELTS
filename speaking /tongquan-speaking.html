@@ -91,6 +91,20 @@ details.ex .body{padding:0 20px 20px;display:flex;flex-direction:column;gap:12px
 .card.dk .nn{background:var(--amber);color:var(--ink)}
 .myth{text-decoration:line-through;text-decoration-color:var(--mid);text-decoration-thickness:2px}
 
+/* jump menu, criteria, self-check */
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump a{background:#fff;border:2px solid var(--tint2);border-radius:999px;padding:7px 16px;font-size:16px;font-weight:800;text-decoration:none}
+.jump a:hover,.jump a:focus-visible{border-color:var(--plum)}
+.sec{scroll-margin-top:16px}
+.nb{white-space:nowrap}
+.card .en-h{font-size:clamp(18px,1.9vw,21px);font-weight:700;color:var(--plum)}
+.card .vi-h{font-size:17px;font-weight:800;color:var(--ink2)}
+.card.am .qlist li{background:#fff}
+.qlist .when{display:block;font-size:15px;font-weight:700;color:var(--ink2)}
+.eg{background:var(--tint);border-radius:12px;padding:9px 14px;font-size:16px}
+.card.tn .eg{background:#fff}
+details.ex .ans{background:var(--amb2);border-radius:12px;padding:12px 16px;font-size:16px}
+
 /* footer */
 .foot{border-top:2px solid var(--tint2);padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;font-size:16px;font-weight:700;color:var(--ink2)}
 .foot .c{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
@@ -109,6 +123,12 @@ details.ex .body{padding:0 20px 20px;display:flex;flex-direction:column;gap:12px
  .pair,.vs{grid-template-columns:minmax(0,1fr)}
  .pair .ar{transform:rotate(90deg);height:40px}
  .vs .mid{display:none}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat{padding:14px}
+ .card p,.card li,.note,.stat .l,details.ex .ans{font-size:18px}
+ .qlist li,.cue,.eg{font-size:16px}
+ .tile{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:12px 14px}
+ .tile span,.qlist .when{font-size:17px}
 }
 </style>
 <style id="global-typography">
@@ -318,19 +338,23 @@ body.vi-display-only .vi-title{
   <div>
     <div class="eyebrow" lang="en">IELTS SPEAKING · OVERVIEW</div>
     <h1>Tổng quan về <span lang="en">IELTS Speaking Test</span></h1>
-    <p class="sub">Cấu trúc bài thi, vai trò của thí sinh và giám khảo, và lời khuyên khi ôn luyện.</p>
+    <p class="sub">Cấu trúc bài thi, tiêu chí chấm điểm, vai trò của thí sinh và giám khảo, và lời khuyên khi ôn luyện.</p>
   </div>
 </header>
 
 <div class="stats">
-  <div class="stat dk"><span class="v">11–15</span><span class="l">phút cho toàn bài thi</span></div>
+  <div class="stat dk"><span class="v">11–14</span><span class="l">phút cho toàn bài thi</span></div>
   <div class="stat"><span class="v">3</span><span class="l">phần: <span lang="en">Part 1, Part 2, Part 3</span></span></div>
   <div class="stat"><span class="v">1 : 1</span><span class="l">một thí sinh và một giám khảo</span></div>
   <div class="stat"><span class="v"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5E2A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg></span><span class="l">toàn bộ phần thi được ghi âm để kiểm tra hoặc chấm lại khi cần</span></div>
 </div>
 
+<nav class="jump" aria-label="Đi nhanh đến">
+  <a href="#s1">1. Thông tin chung</a><a href="#s2">2. Ví dụ câu hỏi</a><a href="#s3">3. Tiêu chí chấm điểm</a><a href="#s4">4. Hiểu đúng về bài thi</a><a href="#s5">5. Tự kiểm tra</a>
+</nav>
+
 <!-- 1 -->
-<section class="sec">
+<section class="sec" id="s1">
   <div class="sh"><span class="n" lang="en">1</span><h2>Thông tin chung</h2></div>
   <div class="tl">
     <div class="part">
@@ -339,7 +363,7 @@ body.vi-display-only .vi-title{
     </div>
     <div class="part">
       <div class="bar" style="background:var(--mid)"></div>
-      <div class="card dk"><span class="tag" lang="en">PART 2</span><span class="tm" style="color:var(--amber)">3–4 phút</span><span class="nm" lang="en">The Long Turn</span><p>Giám khảo đưa thẻ đề thi (<span lang="en">cue card</span>) gồm một chủ đề và các câu hỏi gợi ý. Thí sinh có <b>1 phút chuẩn bị</b> và trình bày trong khoảng <b>1–2 phút</b>. Sau đó giám khảo có thể hỏi thêm 1–2 câu liên quan (<span lang="en">follow-up questions</span>).</p></div>
+      <div class="card"><span class="tag" lang="en">PART 2</span><span class="tm">3–4 phút</span><span class="nm" lang="en">The Long Turn</span><p>Giám khảo đưa thẻ đề thi (<span lang="en">cue card</span>) gồm một chủ đề và các câu hỏi gợi ý. Thí sinh có <b>1 phút chuẩn bị</b>, được phát giấy bút để ghi ý, rồi trình bày trong khoảng <b class="nb">1–2 phút</b>. Giám khảo sẽ báo khi hết giờ, sau đó có thể hỏi thêm 1–2 câu liên quan (<span lang="en">follow-up questions</span>).</p></div>
     </div>
     <div class="part">
       <div class="bar" style="background:var(--plum)"></div>
@@ -347,34 +371,34 @@ body.vi-display-only .vi-title{
     </div>
   </div>
   <div class="note"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2A1733" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>Cấu trúc bài thi giống nhau đối với cả hai hình thức <span lang="en">IELTS Academic</span> và <span lang="en">General Training</span>.</span></div>
-  <p class="lead">Thí sinh có thể lựa chọn một trong hai hình thức thi:</p>
+  <p class="lead">Có hai hình thức thi, tùy theo địa điểm thi. Thí sinh nên kiểm tra hình thức của địa điểm mình chọn trước khi đăng ký:</p>
   <div class="vs">
     <div class="card">
       <span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5E2A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><path d="M2 20c0-3 2.2-5 5-5s5 2 5 5M12 20c0-3 2.2-5 5-5s5 2 5 5"/></svg></span>
       <h3 lang="en">Face-to-Face</h3><p>Thi trực tiếp: thí sinh phỏng vấn với giám khảo tại địa điểm tổ chức thi.</p>
     </div>
     <div class="mid"><span>hoặc</span></div>
-    <div class="card dk">
-      <span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F2B84B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+    <div class="card">
+      <span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5E2A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10" r="2.5"/></svg></span>
       <h3 lang="en">Video Call</h3><p>Thi trực tuyến qua hệ thống máy tính, sử dụng tai nghe và thiết bị được cung cấp tại địa điểm thi.</p>
     </div>
   </div>
 </section>
 
-<!-- examples -->
-<section class="sec">
-  <div class="sh"><span class="n"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2A1733" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><h2>Ví dụ về câu hỏi trong từng <span lang="en">Part</span></h2></div>
+<!-- 2 -->
+<section class="sec" id="s2">
+  <div class="sh"><span class="n" lang="en">2</span><h2>Ví dụ về câu hỏi trong từng <span lang="en">Part</span></h2></div>
   <div class="g2">
     <div class="card">
       <span class="tag" lang="en">PART 1 · TOPIC: ART</span>
-      <ul class="qlist" lang="en"><li>Are you good at Art?</li><li>Did you learn Art at school when you were a child?</li><li>Is Art popular in your country?</li><li>Have you ever been to an Art gallery?</li></ul>
+      <ul class="qlist" lang="en"><li>Are you good at art?</li><li>Did you learn art at school when you were a child?</li><li>Is art popular in your country?</li><li>Have you ever been to an art gallery?</li></ul>
     </div>
     <div class="card">
       <span class="tag" lang="en">PART 1 · TOPIC: BIKES</span>
       <ul class="qlist" lang="en"><li>Do you have a bike?</li><li>How often do you use it?</li><li>How old were you when you learned to ride it?</li><li>Do many people in your country use bicycles?</li></ul>
     </div>
   </div>
-  <p class="lead">Part 2 và Part 3: chủ đề của Part 3 nối tiếp từ thẻ đề Part 2.</p>
+  <p class="lead"><span lang="en">Part 2</span> và <span lang="en">Part 3</span>: chủ đề của <span lang="en">Part 3</span> nối tiếp từ thẻ đề <span lang="en">Part 2</span>.</p>
 
   <details class="ex" open>
     <summary><span class="tag" lang="en">BOOKS</span><span lang="en">Describe a book you have recently read.</span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E2A6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -389,31 +413,43 @@ body.vi-display-only .vi-title{
     <div class="body"><div class="pair">
       <div class="cue" lang="en"><b>Part 2: Describe a piece of advice you have recently received.</b>You should say:<ul><li>When this happened</li><li>Who gave you the advice</li><li>What the advice was</li></ul>And explain how you felt about the advice.</div>
       <div class="ar"><svg width="30" height="24" viewBox="0 0 28 24" fill="none" stroke="#B98BB5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h20M16 5l7 7-7 7"/></svg></div>
-      <div class="card dk"><span class="tag" lang="en">PART 3: ADVICE</span><ol class="qlist" lang="en"><li>Is it better to get advice from a friend or from a family member?</li><li>What are the problems if people ask too many others for advice?</li><li>What are the personalities of people whose job is to give advice to others?</li><li>Is it good to ask for advice from strangers online?</li><li>Should people prepare before giving advice?</li></ol></div>
+      <div class="card dk"><span class="tag" lang="en">PART 3: ADVICE</span><ol class="qlist" lang="en"><li>Is it better to get advice from a friend or from a family member?</li><li>What problems can people have if they ask too many people for advice?</li><li>What kind of personality do people need to give advice as a job?</li><li>Is it good to ask for advice from strangers online?</li><li>Should people prepare before giving advice?</li></ol></div>
     </div></div>
   </details>
   <details class="ex">
     <summary><span class="tag" lang="en">FAMILY</span><span lang="en">Describe a family member you spend a lot of time with.</span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E2A6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
     <div class="body"><div class="pair">
-      <div class="cue" lang="en"><b>Part 2: Describe a family member you spend a lot of time with.</b>You should say:<ul><li>Who this person is</li><li>What you usually do together</li><li>What kind of person he/she is</li></ul>And explain why you spend the most time with him/her.</div>
+      <div class="cue" lang="en"><b>Part 2: Describe a family member you spend a lot of time with.</b>You should say:<ul><li>Who this person is</li><li>What you usually do together</li><li>What kind of person he/she is</li></ul>And explain why you spend a lot of time with him/her.</div>
       <div class="ar"><svg width="30" height="24" viewBox="0 0 28 24" fill="none" stroke="#B98BB5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h20M16 5l7 7-7 7"/></svg></div>
-      <div class="card dk"><span class="tag" lang="en">PART 3: FAMILY</span><ol class="qlist" lang="en"><li>What are the advantages of strong family relationships?</li><li>How many generations are usually living under one roof in your country?</li><li>What are the benefits and drawbacks of a family of several generations living together?</li><li>Do both parents have equal responsibilities in taking care of their children?</li></ol></div>
+      <div class="card dk"><span class="tag" lang="en">PART 3: FAMILY</span><ol class="qlist" lang="en"><li>What are the advantages of strong family relationships?</li><li>How many generations usually live under one roof in your country?</li><li>What are the benefits and drawbacks of a family of several generations living together?</li><li>Do both parents have equal responsibilities in taking care of their children?</li></ol></div>
     </div></div>
   </details>
 </section>
 
-<!-- 2.1 -->
-<section class="sec">
-  <div class="sh"><span class="n" lang="en">2</span><h2>Hiểu đúng về <span lang="en">IELTS Speaking Test</span></h2></div>
-  <h3 style="font-size:clamp(22px,2.6vw,28px);font-weight:800;color:var(--plum)">2.1. Vai trò của thí sinh</h3>
+<!-- 3 -->
+<section class="sec" id="s3">
+  <div class="sh"><span class="n" lang="en">3</span><h2>Bốn tiêu chí chấm điểm</h2></div>
+  <p class="lead">Mỗi tiêu chí chiếm 25% điểm <span lang="en">Speaking</span>. Cả ba phần thi đều được chấm theo bốn tiêu chí này.</p>
+  <div class="g2">
+    <div class="card"><div class="k"><span class="nn" lang="en">1</span><span class="en-h" lang="en">Fluency and Coherence</span></div><span class="vi-h">Độ trôi chảy và mạch lạc</span><p>Nói liền mạch ở tốc độ vừa phải, không ngập ngừng quá nhiều. Các ý nối với nhau rõ ràng và bám sát câu hỏi.</p></div>
+    <div class="card"><div class="k"><span class="nn" lang="en">2</span><span class="en-h" lang="en">Lexical Resource</span></div><span class="vi-h">Vốn từ vựng</span><p>Dùng từ đúng nghĩa, đúng ngữ cảnh. Khi thiếu từ, biết diễn đạt lại bằng cách khác (<span lang="en">paraphrase</span>).</p></div>
+    <div class="card"><div class="k"><span class="nn" lang="en">3</span><span class="en-h" lang="en">Grammatical Range and Accuracy</span></div><span class="vi-h">Độ đa dạng và chính xác của ngữ pháp</span><p>Dùng được nhiều kiểu câu khác nhau và kiểm soát được lỗi.</p></div>
+    <div class="card"><div class="k"><span class="nn" lang="en">4</span><span class="en-h" lang="en">Pronunciation</span></div><span class="vi-h">Phát âm</span><p>Phát âm rõ, có trọng âm và ngữ điệu để người nghe dễ hiểu. Không yêu cầu giọng bản xứ.</p></div>
+  </div>
+</section>
+
+<!-- 4.1 -->
+<section class="sec" id="s4">
+  <div class="sh"><span class="n" lang="en">4</span><h2>Hiểu đúng về <span lang="en">IELTS Speaking Test</span></h2></div>
+  <h3 style="font-size:clamp(22px,2.6vw,28px);font-weight:800;color:var(--plum)">4.1. Vai trò của thí sinh</h3>
   <div class="vs">
     <div class="card"><span class="tag">HÌNH THỨC</span><h3>Phỏng vấn (<span lang="en">interview</span>)</h3><p>Giám khảo đặt câu hỏi, thí sinh đưa ra câu trả lời.</p></div>
-    <div class="mid"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#5E2A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>hãy xem như</span></div>
-    <div class="card dk"><span class="tag">THỰC TẾ</span><h3>Một cuộc trò chuyện thông thường</h3><p>Không nên quá áp lực. Nhiệm vụ chính là tập trung lắng nghe câu hỏi và phản hồi tự nhiên, phù hợp với ngữ cảnh.</p></div>
+    <div class="mid"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#5E2A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>nên giữ</span></div>
+    <div class="card dk"><span class="tag">TÂM THẾ</span><h3>Như đang trò chuyện</h3><p>Không nên quá áp lực. Nhiệm vụ chính là tập trung lắng nghe câu hỏi và phản hồi tự nhiên, phù hợp với ngữ cảnh. Riêng <span lang="en">Part 2</span>, thí sinh nói một mình trong 1–2 phút.</p></div>
   </div>
   <div class="g2">
     <div class="card"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5E2A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></svg></span><h3>Lắng nghe hiệu quả</h3><p>Không chỉ hiểu nội dung câu hỏi mà còn nhận diện chi tiết ngữ pháp, chẳng hạn như thì (<span lang="en">tense</span>). Câu hỏi không nhằm đánh đố, mà tạo cơ hội để thí sinh thể hiện năng lực ngôn ngữ qua nhiều chủ đề và vận dụng linh hoạt các cấu trúc ngữ pháp.</p></div>
-    <div class="card am"><span class="ic" style="background:#fff"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2A1733" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 3v6h-6"/></svg></span><h3>Không nghe rõ? Cứ hỏi lại</h3><p>Thí sinh hoàn toàn có thể đề nghị giám khảo nhắc lại câu hỏi để đảm bảo thông tin được tiếp nhận chính xác.</p></div>
+    <div class="card am"><span class="ic" style="background:#fff"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2A1733" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 3v6h-6"/></svg></span><h3>Không nghe rõ? Cứ hỏi lại</h3><p>Thí sinh hoàn toàn có thể đề nghị giám khảo nhắc lại câu hỏi để đảm bảo thông tin được tiếp nhận chính xác.</p><ul class="qlist"><li><span class="when"><span lang="en">Part 1</span>: giám khảo chỉ nhắc lại nguyên câu.</span><span lang="en">Sorry, could you repeat the question, please?</span></li><li><span class="when"><span lang="en">Part 3</span>: có thể nhờ hỏi lại bằng cách khác.</span><span lang="en">Sorry, could you rephrase the question, please?</span></li></ul></div>
   </div>
   <div class="card tn">
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="ic" style="background:#fff"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5E2A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><h3>Không học thuộc lòng câu trả lời (<span lang="en">memorised answers</span>)</h3></div>
@@ -430,47 +466,53 @@ body.vi-display-only .vi-title{
   </div>
 </section>
 
-<!-- 2.2 -->
+<!-- 4.2 -->
 <section class="sec">
-  <h3 style="font-size:clamp(22px,2.6vw,28px);font-weight:800;color:var(--plum)">2.2. Vai trò của giám khảo</h3>
+  <h3 style="font-size:clamp(22px,2.6vw,28px);font-weight:800;color:var(--plum)">4.2. Vai trò của giám khảo</h3>
   <div class="vs">
-    <div class="card"><span class="tag">QUAN NIỆM PHỔ BIẾN</span><p class="myth">Giám khảo chỉ đọc câu hỏi từ danh sách có sẵn, hoặc cố tình gây khó khăn bằng cách liên tục ngắt lời.</p></div>
+    <div class="card"><span class="tag">QUAN NIỆM PHỔ BIẾN</span><p class="myth">Giám khảo cố tình gây khó khăn bằng cách liên tục ngắt lời.</p></div>
     <div class="mid"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#5E2A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>thực tế</span></div>
     <div class="card dk"><span class="tag">THỰC TẾ</span><p>Giám khảo được đào tạo và chuẩn hóa chuyên môn để mọi thí sinh đều có cơ hội công bằng thể hiện năng lực ngôn ngữ. Họ đảm nhiệm 4 nhiệm vụ quan trọng.</p></div>
   </div>
   <div class="g2">
     <div class="card"><div class="k"><span class="nn" lang="en">1</span>Quản lý thời gian hiệu quả</div><p>Nếu dành quá nhiều thời gian cho <span lang="en">Part 1</span> hoặc <span lang="en">Part 2</span>, thí sinh sẽ không đủ cơ hội thể hiện kỹ năng ở mức cao hơn trong <span lang="en">Part 3</span>. Vì vậy giám khảo tuân thủ nghiêm thời lượng từng phần và theo dõi đồng hồ bấm giờ.</p><p class="hl">Bị ngắt lời để chuyển câu hỏi hoặc chuyển phần <b>không</b> có nghĩa là trình bày chưa tốt và <b>không</b> bị trừ điểm.</p></div>
-    <div class="card"><div class="k"><span class="nn" lang="en">2</span>Kiểm soát tương tác</div><p>Giám khảo nhận diện câu trả lời có dấu hiệu học thuộc lòng hoặc không phản ánh đúng năng lực giao tiếp thực tế, và có thể lịch sự ngắt lời bằng “<span lang="en">Thank you!</span>” trước khi chuyển câu hỏi hoặc phần thi.</p><p>Dù có kịch bản và danh sách câu hỏi, giám khảo vẫn điều chỉnh cách hỏi cho phù hợp trình độ thí sinh và liên kết tự nhiên với nội dung đã nói, đặc biệt trong <span lang="en">Part 3</span>, khi câu hỏi yêu cầu phân tích, giải thích và mở rộng quan điểm.</p></div>
+    <div class="card"><div class="k"><span class="nn" lang="en">2</span>Kiểm soát tương tác</div><p>Giám khảo nhận diện câu trả lời có dấu hiệu học thuộc lòng hoặc không phản ánh đúng năng lực giao tiếp thực tế, và có thể lịch sự ngắt lời bằng “<span lang="en">Thank you!</span>” trước khi chuyển câu hỏi hoặc phần thi.</p><p>Ở <span lang="en">Part 1</span> và <span lang="en">Part 2</span>, giám khảo theo kịch bản và danh sách câu hỏi có sẵn. Sang <span lang="en">Part 3</span>, giám khảo linh hoạt hơn: có thể điều chỉnh cách hỏi cho phù hợp trình độ thí sinh và liên kết với nội dung đã nói, vì câu hỏi ở phần này yêu cầu phân tích, giải thích và mở rộng quan điểm.</p></div>
     <div class="card dk"><div class="k"><span class="nn" lang="en">3</span>Đánh giá và quyết định <span lang="en">Band</span> điểm</div><p>Giám khảo nắm vững <b lang="en">Band Descriptors</b> (bảng mô tả tiêu chí chấm điểm IELTS Speaking), lắng nghe, ghi nhận bằng chứng năng lực ngôn ngữ rồi đối chiếu với tiêu chí chấm. Năng lực được đánh giá trong <b>toàn bộ bài thi</b>, không chỉ <span lang="en">Part 2</span>.</p></div>
     <div class="card"><div class="k"><span class="nn" lang="en">4</span>Duy trì tiêu chuẩn đánh giá</div><p>Bài thi được ghi âm để kiểm tra chất lượng, đảm bảo giám khảo tuân thủ đúng quy trình và áp dụng <span lang="en">Band Descriptors</span> nhất quán. Giám khảo còn tham gia đánh giá và chuẩn hóa chuyên môn định kỳ để duy trì độ chính xác và công bằng.</p></div>
   </div>
-  <p class="lead">Giám khảo hình thành và điều chỉnh nhận định như thế nào?</p>
-  <div class="flow">
-    <div class="card"><div class="k"><span class="nn" lang="en">1</span><span lang="en">Part 1</span></div><p>Hình thành nhận định ban đầu dựa trên các câu trả lời.</p></div>
-    <svg class="ar" width="30" height="24" viewBox="0 0 28 24" fill="none" stroke="#B98BB5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h20M16 5l7 7-7 7"/></svg>
-    <div class="card"><div class="k"><span class="nn" lang="en">2</span>Các phần tiếp theo</div><p>Tìm thêm bằng chứng để xác nhận hoặc điều chỉnh nhận định, ghi nhận cả hạn chế lẫn điểm mạnh.</p></div>
-    <svg class="ar" width="30" height="24" viewBox="0 0 28 24" fill="none" stroke="#B98BB5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h20M16 5l7 7-7 7"/></svg>
-    <div class="card dk"><div class="k"><span class="nn" lang="en">3</span>Điểm tổng thể</div><p>Không quyết định bởi câu trả lời tốt nhất hay tệ nhất, mà dựa trên đánh giá tổng thể năng lực trong suốt bài thi theo bốn tiêu chí chấm điểm.</p></div>
-  </div>
-  <div class="vs">
-    <div class="card"><span class="tag" lang="en">SYSTEMATIC ERROR</span><h3>Lỗi có hệ thống</h3><p>Lỗi (ví dụ lỗi ngữ pháp) xuất hiện lặp đi lặp lại.</p></div>
-    <div class="mid"><span>khác</span></div>
-    <div class="card tn"><span class="tag" style="background:#fff" lang="en">OCCASIONAL SLIP</span><h3>Lỗi nhất thời</h3><p>Lỗi chỉ xuất hiện thỉnh thoảng.</p></div>
-  </div>
+  <p class="lead">Điểm số được quyết định như thế nào?</p>
   <div class="g2">
-    <div class="card"><p>Với điểm mạnh như từ vựng phong phú, phát âm tốt hay ngữ điệu linh hoạt, giám khảo quan sát xem chúng có được <b>duy trì xuyên suốt</b> bài thi không. Trình độ không đồng đều giữa các câu trả lời có thể cho thấy năng lực đang tiệm cận một mức cao hơn nhưng chưa được thể hiện nhất quán.</p></div>
-    <div class="note" style="align-items:flex-start"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2A1733" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>Giám khảo không công khai điểm số bằng cách ghi điểm trước mặt thí sinh. Những ghi chú hoặc con số xuất hiện trong lúc phỏng vấn không nên ảnh hưởng đến tâm lý làm bài.</span></div>
+    <div class="card"><h3>Đánh giá trong suốt bài thi</h3><p>Giám khảo ghi nhận cả hạn chế lẫn điểm mạnh trong cả ba phần. Điểm tổng thể không quyết định bởi câu trả lời tốt nhất hay tệ nhất, mà dựa trên đánh giá tổng thể năng lực theo bốn tiêu chí ở mục 3.</p></div>
+    <div class="card"><h3>Điểm mạnh cần ổn định</h3><p>Với điểm mạnh như từ vựng phong phú, phát âm tốt hay ngữ điệu linh hoạt, giám khảo quan sát xem chúng có được <b>duy trì xuyên suốt</b> bài thi không. Trình độ không đồng đều giữa các câu trả lời có thể cho thấy năng lực đang tiệm cận một mức cao hơn nhưng chưa được thể hiện nhất quán.</p></div>
+  </div>
+  <div class="note"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2A1733" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>Giám khảo không công khai điểm số bằng cách ghi điểm trước mặt thí sinh. Những ghi chú hoặc con số xuất hiện trong lúc phỏng vấn không nên ảnh hưởng đến tâm lý làm bài.</span></div>
+</section>
+
+<!-- 4.3 -->
+<section class="sec">
+  <h3 style="font-size:clamp(22px,2.6vw,28px);font-weight:800;color:var(--plum)">4.3. Lời khuyên dành cho thí sinh</h3>
+  <div class="g3">
+    <div class="card dk"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F2B84B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Kiểm tra ngôn ngữ, không phải IQ</h3><p>Không cần kiến thức chuyên sâu về mọi lĩnh vực. Ưu tiên chia sẻ nội dung quen thuộc, có hiểu biết thực tế. Gặp câu hỏi về lĩnh vực chưa rõ, hãy thành thật thừa nhận và giải thích trong phạm vi khả năng ngôn ngữ của mình.</p></div>
+    <div class="card"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5E2A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h6v18H4a2 2 0 0 1-2-2zM22 5a2 2 0 0 0-2-2h-6v18h6a2 2 0 0 0 2-2z"/></svg></span><h3>Là người kể chuyện (<span lang="en">storyteller</span>)</h3><p>Chia sẻ thông tin và trò chuyện tự nhiên, thay vì trình bày nội dung tập dượt, ghi nhớ máy móc. Cách này hợp nhất với <span lang="en">Part 2</span>. Sang <span lang="en">Part 3</span>, hãy nêu ý kiến, giải thích lý do và cho ví dụ.</p></div>
+    <div class="card am"><span class="ic" style="background:#fff"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2A1733" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3>Khắc phục điểm yếu, giữ vững điểm mạnh</h3><p>Nhận diện và cải thiện hạn chế về từ vựng, ngữ pháp, phát âm, diễn đạt; đồng thời xác định thế mạnh hiện có để tiếp tục phát triển. Duy trì điểm mạnh ổn định góp phần cải thiện kết quả bài thi.</p></div>
+  </div>
+  <p class="lead">Khi khắc phục điểm yếu, ưu tiên lỗi có hệ thống trước lỗi nhất thời:</p>
+  <div class="vs">
+    <div class="card"><span class="tag" lang="en">SYSTEMATIC ERROR</span><h3>Lỗi có hệ thống</h3><p>Chưa nắm quy tắc nên cùng một lỗi lặp đi lặp lại, và thường không tự nhận ra.</p><div class="eg" lang="en">She <b>go</b> to work by bus. Her brother <b>drive</b> to work.</div><p><b>Cách xử lý:</b> học lại quy tắc (động từ thêm <span class="nb">-s/-es</span> với <span lang="en">he, she, it</span>) rồi luyện đến khi dùng đúng.</p></div>
+    <div class="mid"><span>khác</span></div>
+    <div class="card tn"><span class="tag" style="background:#fff" lang="en">OCCASIONAL SLIP</span><h3>Lỗi nhất thời</h3><p>Đã biết quy tắc nhưng lỡ miệng. Lỗi chỉ xuất hiện thỉnh thoảng và thường tự sửa được.</p><div class="eg" lang="en">She <b>go</b>… she <b>goes</b> to work by bus.</div><p><b>Cách xử lý:</b> sửa nhanh rồi nói tiếp, không cần dừng lại lo lắng.</p></div>
   </div>
 </section>
 
-<!-- 2.3 -->
-<section class="sec">
-  <h3 style="font-size:clamp(22px,2.6vw,28px);font-weight:800;color:var(--plum)">2.3. Lời khuyên dành cho thí sinh</h3>
-  <div class="g3">
-    <div class="card dk"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F2B84B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Kiểm tra ngôn ngữ, không phải IQ</h3><p>Không cần kiến thức chuyên sâu về mọi lĩnh vực. Ưu tiên chia sẻ nội dung quen thuộc, có hiểu biết thực tế. Gặp câu hỏi về lĩnh vực chưa rõ, hãy thành thật thừa nhận và giải thích trong phạm vi khả năng ngôn ngữ của mình.</p></div>
-    <div class="card"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5E2A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h6v18H4a2 2 0 0 1-2-2zM22 5a2 2 0 0 0-2-2h-6v18h6a2 2 0 0 0 2-2z"/></svg></span><h3>Là người kể chuyện (<span lang="en">storyteller</span>)</h3><p>Thay vì một người diễn thuyết (<span lang="en">speaker</span>). Chia sẻ thông tin và trò chuyện tự nhiên phù hợp với bản chất bài thi hơn là trình bày nội dung tập dượt, ghi nhớ máy móc.</p></div>
-    <div class="card am"><span class="ic" style="background:#fff"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2A1733" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3>Khắc phục điểm yếu, giữ vững điểm mạnh</h3><p>Nhận diện và cải thiện hạn chế về từ vựng, ngữ pháp, phát âm, diễn đạt; đồng thời xác định thế mạnh hiện có để tiếp tục phát triển. Duy trì điểm mạnh ổn định góp phần cải thiện kết quả bài thi.</p></div>
-  </div>
+<!-- 5 -->
+<section class="sec" id="s5">
+  <div class="sh"><span class="n" lang="en">5</span><h2>Tự kiểm tra</h2></div>
+  <p class="lead">Tự trả lời trước, rồi bấm vào từng câu để xem đáp án.</p>
+  <details class="ex"><summary><span class="nn" lang="en">1</span><span>Bài thi kéo dài bao lâu và gồm mấy phần?</span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E2A6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body"><div class="ans">11–14 phút, gồm 3 phần.</div></div></details>
+  <details class="ex"><summary><span class="nn" lang="en">2</span><span>Ở <span lang="en">Part 1</span>, không nghe rõ câu hỏi thì nên nói gì?</span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E2A6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body"><div class="ans"><span lang="en">Sorry, could you repeat the question, please?</span> Giám khảo sẽ nhắc lại nguyên câu.</div></div></details>
+  <details class="ex"><summary><span class="nn" lang="en">3</span><span>Kể tên bốn tiêu chí chấm điểm.</span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E2A6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body"><div class="ans"><span lang="en">Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, Pronunciation.</span></div></div></details>
+  <details class="ex"><summary><span class="nn" lang="en">4</span><span>Bị giám khảo ngắt lời có phải là nói chưa tốt không?</span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E2A6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body"><div class="ans">Không nhất thiết. Giám khảo thường ngắt lời để giữ đúng thời lượng từng phần.</div></div></details>
+  <details class="ex"><summary><span class="nn" lang="en">5</span><span><span lang="en">My brother work in a bank. He like his job.</span> Đây là lỗi có hệ thống hay lỗi nhất thời?</span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E2A6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body"><div class="ans">Nhiều khả năng là lỗi có hệ thống, vì cùng một quy tắc bị sai hai lần liên tiếp mà không tự sửa. Câu đúng: <span lang="en">My brother works in a bank. He likes his job.</span></div></div></details>
 </section>
 
 <footer class="foot">
